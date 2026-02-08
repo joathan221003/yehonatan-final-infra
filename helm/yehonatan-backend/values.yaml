@@ -1,0 +1,24 @@
+replicaCount: 1
+
+image:
+  repository: joathan221003/yehonatan-backend
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 5000
+
+containerPort: 5000
+
+resources: {}
+
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 5000
+
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 5000
